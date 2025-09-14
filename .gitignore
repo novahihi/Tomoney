@@ -1,0 +1,5 @@
+# Thư mục chứa các thư viện, rất nặng và không cần thiết
+node_modules/
+
+# File chứa các thông tin bí mật
+.env

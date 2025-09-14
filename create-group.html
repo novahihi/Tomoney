@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo nhóm mới - Tomoney</title>
+  <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body class="auth-body">
+
+
+  <div class="auth-container">
+    <div class="auth-header" style="margin-bottom: 32px;">
+      <h2 style="margin-bottom: 8px;">Tạo nhóm chi tiêu mới</h2>
+      <p>Bắt đầu một chuyến đi hoặc sự kiện mới của bạn.</p>
+    </div>
+
+    <form id="createGroupForm" class="auth-form" style="gap: 24px;">
+      <div class="input-group" style="margin-bottom: 20px;">
+        <label for="groupName">Tên nhóm</label>
+        <input type="text" id="groupName" required>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 20px;">
+        <label for="creatorName">Tên của bạn</label>
+        <input type="text" id="creatorName" required>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 20px;">
+        <label for="creatorAccountNumber">Số tài khoản (tùy chọn)</label>
+        <input type="text" id="creatorAccountNumber">
+      </div>
+
+      <div class="input-group" style="margin-bottom: 28px;">
+        <label for="creatorNote">Chú thích (tùy chọn)</label>
+        <input type="text" id="creatorNote">
+      </div>
+
+      <button type="submit" class="btn-auth" style="margin-top: 10px;">Tạo nhóm</button>
+    </form>
+  </div>
+
+  <script src="js/create-group.js"></script>
+</body>
+</html>

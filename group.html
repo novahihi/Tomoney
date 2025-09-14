@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết nhóm - Tomoney</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+        <div class="logo">
+            <img src="icon/logo.png" alt="Tomoney Logo">
+            <h1>Tomoney</h1>
+        </div>
+        <div id="auth-links" class="auth-links">
+            <a href="login.html">Đăng nhập</a> | <a href="register.html">Đăng ký</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="#">Hướng dẫn</a>
+        <a href="https://www.facebook.com/odixehihi">Liên hệ với chúng tôi</a>
+    </nav>
+
+  <div class="group-container">
+    <aside class="group-sidebar">
+      <h3 id="group-name-sidebar">TÊN NHÓM</h3>
+      <nav>
+        <ul>
+          <li><a href="#" class="sidebar-link active" data-view="members-view">Thành viên</a></li>
+          <li><a href="#" class="sidebar-link" data-view="expenses-view">Các khoản chi tiêu</a></li>
+          <li><a href="#" class="sidebar-link" data-view="settlement-view">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="group-content">
+  
+  <section id="members-view" class="view active">
+    <div class="view-header">
+      <h2>Danh sách thành viên</h2>
+      <button id="add-member-btn" class="add-btn"><i class="fas fa-plus"></i></button>
+    </div>
+    
+    <table id="members-table">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Tên thành viên</th>
+          <th>Số tài khoản</th>
+          <th>Số tiền đã chi</th>
+          <th>Chú thích</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+  </section>
+
+  <section id="expenses-view" class="view">
+    <div class="view-header">
+      <h2>Các khoản chi tiêu</h2>
+      <button id="add-expense-btn" class="add-btn"><i class="fas fa-plus"></i></button>
+    </div>
+
+    <table id="expenses-table">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Chi tiêu</th>
+          <th>Số tiền</th>
+          <th>Người chi</th>
+          <th>Tham gia</th>
+          <th>Chia đầu người</th>
+          <th>Chú thích</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+  </section>
+
+  <section id="settlement-view" class="view">
+    <div class="view-header">
+      <h2>Tổng kết</h2>
+    </div>
+
+    <div id="settlement-summary">
+      <h3>Tổng số tiền toàn bộ chuyến đi: <span id="total-trip-amount">0</span></h3>
+    </div>
+
+    <table id="settlement-table">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Người chuyển</th>
+          <th>Người nhận</th>
+          <th>Số tiền</th>
+          <th>Tình trạng</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+  </section>
+
+</main>
+  </div>
+
+<div id="add-member-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3>Thêm thành viên mới</h3>
+      <form id="add-member-form" class="auth-form">
+        <div class="input-group">
+            <label for="memberName">Tên thành viên</label>
+            <input type="text" id="memberName" required>
+        </div>
+        <div class="input-group">
+            <label for="memberAccount">Số tài khoản (tùy chọn)</label>
+            <input type="text" id="memberAccount">
+        </div>
+        <div class="input-group">
+            <label for="memberNote">Chú thích (tùy chọn)</label>
+            <input type="text" id="memberNote">
+        </div>
+        
+        <button type="submit" class="btn-auth">Thêm</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="add-expense-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Thêm khoản chi mới</h3>
+    <form id="add-expense-form" class="auth-form">
+
+      <div class="input-group">
+        <label for="expenseDescription">Chi tiêu cho việc gì?</label>
+        <input type="text" id="expenseDescription" required>
+      </div>
+
+      <div class="input-group">
+        <label for="expenseAmount">Hết bao nhiêu tiền?</label>
+        <input type="number" id="expenseAmount" required>
+      </div>
+
+      <div class="input-group">
+        <label for="expensePayer">Ai đã trả tiền?</label>
+        <select id="expensePayer" required>
+          </select>
+      </div>
+
+      <div class="input-group">
+        <label>Chia cho những ai?</label>
+        <div id="expenseParticipants">
+          </div>
+      </div>
+
+      <div class="input-group">
+        <label for="expenseNote">Ghi chú (tùy chọn)</label>
+        <input type="text" id="expenseNote">
+      </div>
+      
+      <button type="submit" class="btn-auth">Thêm khoản chi</button>
+    </form>
+  </div>
+</div>
+
+<div id="edit-member-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Chỉnh sửa thành viên</h3>
+    <form id="edit-member-form" class="auth-form">
+      <input type="hidden" id="editMemberId">
+      <div class="input-group">
+          <label for="editMemberName">Tên thành viên</label>
+          <input type="text" id="editMemberName" required>
+      </div>
+      <div class="input-group">
+          <label for="editMemberAccount">Số tài khoản</label>
+          <input type="text" id="editMemberAccount">
+      </div>
+      <div class="input-group">
+          <label for="editMemberNote">Chú thích</label>
+          <input type="text" id="editMemberNote">
+      </div>
+      
+      <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn-auth" style="flex-grow: 1;">Lưu thay đổi</button>
+        <button type="button" id="delete-member-btn-modal" class="btn-auth" style="background-color: #d9534f;">Xóa</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="edit-expense-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Chỉnh sửa khoản chi</h3>
+    <form id="edit-expense-form" class="auth-form">
+      <input type="hidden" id="editExpenseId">
+      <div class="input-group">
+        <label for="editExpenseDescription">Chi tiêu cho việc gì?</label>
+        <input type="text" id="editExpenseDescription" required>
+      </div>
+      <div class="input-group">
+        <label for="editExpenseAmount">Hết bao nhiêu tiền?</label>
+        <input type="number" id="editExpenseAmount" required>
+      </div>
+      <div class="input-group">
+        <label for="editExpensePayer">Ai đã trả tiền?</label>
+        <select id="editExpensePayer" required></select>
+      </div>
+      <div class="input-group">
+        <label>Chia cho những ai?</label>
+        <div id="editExpenseParticipants"></div>
+      </div>
+      <div class="input-group">
+        <label for="editExpenseNote">Ghi chú (tùy chọn)</label>
+        <input type="text" id="editExpenseNote">
+      </div>
+      
+      <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn-auth" style="flex-grow: 1;">Lưu thay đổi</button>
+        <button type="button" id="delete-expense-btn-modal" class="btn-auth" style="background-color: #d9534f;">Xóa khoản chi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  
+  <script type="module" src="js/group/group_main.js"></script>
+</body>
+</html>

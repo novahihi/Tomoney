@@ -1,0 +1,461 @@
+
+/* --- Thiết lập chung & Biến màu --- */
+:root {
+  --primary-color: #5d7b6f;   /* Màu xanh đậm */
+  --secondary-color: #b0d4b8; /* Màu xanh nhạt nền */
+  --card-bg-color: #ffffff;   /* Màu trắng của card */
+  --text-color: #333333;      /* Màu chữ chính */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--secondary-color);
+    margin: 0;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+/* === CẤU TRÚC HEADER CHUNG === */
+
+.navbar-container {
+  display: flex; /* Bật chế độ Flexbox để xếp các con nằm ngang */
+  justify-content: space-between; /* Đẩy các con ra 2 đầu và giữa */
+  align-items: center; /* Căn chỉnh các con thẳng hàng theo chiều dọc */
+  
+  max-width: 1200px; /* Giới hạn chiều rộng tối đa của header */
+  margin: 0 auto; /* Căn giữa header */
+  padding: 1rem; /* Thêm khoảng cách bên trong cho đẹp */
+}
+
+/* --- Phần Header (Logo & Đăng nhập) --- */
+.header {
+    display: flex;
+    justify-content: space-between; /* Đẩy 2 khối con ra 2 phía */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    margin-bottom: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 40px;  /* Chỉnh kích thước logo */
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Phần Navigation --- */
+.main-nav {
+    background-color: var(--card-bg-color);
+    border-radius: 50px; /* Bo tròn để tạo thành hình viên thuốc */
+    padding: 10px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 40px; /* Tạo khoảng cách giữa các link */
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Phần Nội dung chính (Các card) --- */
+
+.main-content {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 30px auto 0;
+}
+
+a.card-link {
+    text-decoration: none;
+    color: inherit;
+    flex: 1; /* Ra lệnh cho các LINK chia đều không gian */
+    display: flex;
+    min-width: 250px;
+}
+
+.card {
+    width: 100%; /* Cho card lấp đầy thẻ a */
+    /* Các style cũ của bạn giữ nguyên */
+    background-color: var(--card-bg-color);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: var(--primary-color);
+}
+
+.card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 24px;
+    margin: 10px 0 5px 0;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin: 10px 0 5px 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* --- CSS cho trang Đăng nhập / Đăng ký --- */
+
+.auth-body {
+    /* Tạo nền màu chuyển sắc nhẹ nhàng */
+    background: linear-gradient(to right bottom, #f0f4f2, #e0ebe6, var(--secondary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Đảm bảo nền phủ hết màn hình */
+}
+
+.auth-container {
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-header .auth-logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.auth-header h2 {
+    color: var(--primary-color);
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.auth-header p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.auth-form .input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.auth-form .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+}
+
+.auth-form .input-group i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+.auth-form .input-group input {
+    width: 80%;
+    padding: 12px 25px 12px 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-family: 'Montserrat', sans-serif;
+    margin-left: 10%;
+    box-sizing: border-box;
+}
+
+.btn-auth {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color); /* DÙNG MÀU XANH CỦA APP */
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-auth:hover {
+    opacity: 0.9;
+}
+
+.auth-footer {
+    margin-top: 30px;
+    color: #666;
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* === MODAL (POP-UP) - ĐÃ NÂNG CẤP === */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);  
+  overflow-y: auto; /* <-- CHO PHÉP TOÀN BỘ MODAL CUỘN KHI CẦN */
+  padding: 50px 0; /* <-- Thêm khoảng đệm trên dưới để không bị dính sát mép */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: auto; /* <-- THAY ĐỔI: Tự động căn giữa tốt hơn */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 500px;
+  border-radius: 8px;
+}
+
+/* === BỐ CỤC TRANG NHÓM === */
+
+.group-container {
+  display: flex; /* Bật chế độ Flexbox để tạo layout 2 cột */
+  max-width: 1200px;
+  margin: 2rem auto;
+  gap: 2rem; /* Khoảng cách giữa 2 cột */
+}
+
+.group-sidebar {
+  flex-basis: 250px; /* Chiều rộng cố định cho menu bên trái */
+  background-color: #f0f4f0;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.group-sidebar h3 {
+  margin-top: 0;
+}
+
+.group-sidebar nav ul {
+  list-style-type: none; /* Bỏ dấu chấm đầu dòng */
+  padding: 0;
+  margin: 0;
+}
+
+.group-sidebar nav li a {
+  display: block;
+  padding: 0.8rem;
+  text-decoration: none;
+  color: #333;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+}
+
+.group-sidebar nav li a.active,
+.group-sidebar nav li a:hover {
+  background-color: #d4e0d4;
+  font-weight: bold;
+}
+
+.group-content {
+  flex-grow: 1; /* Cho phép cột nội dung chiếm hết phần còn lại */
+}
+
+/* === CÀI ĐẶT CHUNG CHO CÁC BẢNG === */
+.view {
+  display: none; /* Mặc định ẩn tất cả các bảng */
+}
+.view.active {
+  display: block; /* Chỉ hiện bảng có class active */
+}
+
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 1rem;
+}
+
+.add-btn {
+  background-color: #5a8a5a;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Gộp các đường viền của ô lại */
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+thead {
+  background-color: #e9eee9;
+}
+
+th {
+  font-weight: 600;
+}
+
+/* === TINH CHỈNH GIAO DIỆN BẢNG === */
+
+.group-content {
+  background-color: #ffffff; /* Thêm nền trắng cho khu vực nội dung */
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Thêm bóng đổ nhẹ cho đẹp */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Gộp các đường viền của ô lại */
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd; /* Thêm đường viền cho các ô */
+  padding: 12px;         /* Thêm khoảng cách bên trong các ô */
+  text-align: left;
+}
+
+thead {
+  background-color: #e9eee9; /* Màu nền cho hàng tiêu đề */
+}
+
+th {
+  font-weight: 600; /* Chữ đậm cho tiêu đề */
+}
+
+/* === STYLING THANH ĐIỀU HƯỚNG CHÍNH === */
+
+.main-nav {
+  background-color: #ffffff;
+  padding: 10px 30px;
+  border-radius: 50px; /* Đây là thuộc tính quan trọng để bo tròn các góc */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Thêm bóng đổ nhẹ cho đẹp */
+}
+
+.main-nav ul {
+  list-style: none; /* Bỏ dấu chấm đầu dòng của danh sách */
+  margin: 0;
+  padding: 0;
+  display: flex; /* Xếp các mục menu nằm ngang */
+  gap: 30px; /* Khoảng cách giữa các mục */
+}
+
+.main-nav ul li a {
+  text-decoration: none; /* Bỏ gạch chân của các liên kết */
+  color: #333;
+  font-weight: 600;
+  padding: 10px 5px;
+  transition: color 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+}
+
+.main-nav ul li a:hover {
+  color: #5a8a5a; /* Đổi màu khi di chuột qua */
+}
+
+/* === TINH CHỈNH HEADER - LOGO & AUTH LINKS === */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none; /* Áp dụng cho thẻ <a> bọc ngoài logo */
+}
+
+.logo img {
+  height: 40px; /* Bạn có thể chỉnh lại chiều cao logo nếu cần */
+}
+
+.logo span {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333; /* Màu chữ cho tên thương hiệu */
+}
+
+#auth-links a {
+  text-decoration: none; /* Bỏ gạch chân cho link Đăng nhập/Đăng ký */
+  color: #333; /* Đổi màu chữ */
+  font-weight: 600;
+  margin-left: 10px; /* Tạo khoảng cách giữa 2 link */
+}
+
+#auth-links a:hover {
+  color: #5a8a5a; /* Thêm hiệu ứng đổi màu khi di chuột qua */
+}
+
+
+/* Bỏ gạch chân và đổi màu cho card link */
+a.card-link {
+    text-decoration: none;
+    color: inherit; /* Giữ lại màu chữ gốc của card */
+}
+
+/* === CẬP NHẬT LAYOUT CHECKBOX BẰNG CSS GRID === */
+
+/* Vùng chứa các checkbox */
+#expenseParticipants, #editExpenseParticipants {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 5px;
+
+    /* --- Phần quan trọng nhất --- */
+    display: grid;
+    grid-template-columns: auto 1fr; /* Tạo 2 cột: 1 cho checkbox, 1 cho tên */
+    align-items: center;
+    row-gap: 8px; /* Khoảng cách giữa các hàng */
+    column-gap: 10px; /* Khoảng cách giữa 2 cột */
+}
+
+/* Biến thẻ div bao bọc trở nên "vô hình" về mặt layout */
+#expenseParticipants > div, #editExpenseParticipants > div {
+    display: contents;
+}
