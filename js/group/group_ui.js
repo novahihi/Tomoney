@@ -1,3 +1,4 @@
+
 // Hàm "vẽ" toàn bộ chi tiết nhóm
 export function displayGroupDetails(group, settlement) {
     document.getElementById('group-name-sidebar').textContent = group.name;
@@ -6,6 +7,7 @@ export function displayGroupDetails(group, settlement) {
     renderSettlementTable(group, settlement);
     populateExpenseForms(group.members);
 }
+
 
 // Hàm vẽ bảng thành viên (đã tính totalSpent)
 function renderMembersTable(members, expenses) {
@@ -33,6 +35,7 @@ function renderMembersTable(members, expenses) {
     membersTableBody.innerHTML = rowsHtml;
 }
 
+
 // Hàm vẽ bảng chi tiêu (đã bỏ nút Xóa)
 function renderExpensesTable(members, expenses) {
     const expensesTableBody = document.querySelector('#expenses-table tbody');
@@ -58,6 +61,7 @@ function renderExpensesTable(members, expenses) {
     expensesTableBody.innerHTML = expensesRowsHtml;
 }
 
+
 // Hàm vẽ bảng tổng kết
 function renderSettlementTable(group, settlement) {
     document.getElementById('total-trip-amount').textContent = (settlement.totalTripAmount || 0).toLocaleString('vi-VN') + ' đ';
@@ -81,6 +85,7 @@ function renderSettlementTable(group, settlement) {
     });
     settlementTableBody.innerHTML = settlementRowsHtml;
 }
+
 
 // Hàm điền dữ liệu thành viên vào các form (đã tối ưu)
 function populateExpenseForms(members) {
@@ -112,6 +117,7 @@ function populateExpenseForms(members) {
     });
 }
 
+
 // Hàm điền dữ liệu vào modal sửa thành viên
 export function populateEditMemberModal(form, memberData) {
     form.querySelector('#editMemberId').value = memberData._id;
@@ -119,6 +125,7 @@ export function populateEditMemberModal(form, memberData) {
     form.querySelector('#editMemberAccount').value = memberData.accountNumber || '';
     form.querySelector('#editMemberNote').value = memberData.note || '';
 }
+
 
 // Hàm điền dữ liệu vào modal sửa khoản chi
 export function populateEditExpenseModal(form, members, expenseData) {
