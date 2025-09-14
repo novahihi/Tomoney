@@ -1,7 +1,23 @@
 // 1. Import các thư viện cần thiết
 require('dotenv').config();
 const express = require('express');
-const cors = require('cors');
+// Khai báo các "quốc gia" được phép truy cập
+const allowedOrigins = [
+    'https://dashing-pasca-d30435.netlify.app/etlify.app', 
+    'http://127.0.0.1:5500', 
+    'http://localhost:5500'  
+];
+
+app.use(cors({
+    origin: function(origin, callback){
+        // Cho phép các yêu cầu không có origin (như từ app mobile) hoặc có trong danh sách
+        if(!origin || allowedOrigins.indexOf(origin) !== -1){
+            callback(null, true)
+        }else{
+            callback(new Error('Not allowed by CORS'));
+        }
+    }
+}));
 const mongoose = require('mongoose');
 
 // 2. Kết nối tới Database
